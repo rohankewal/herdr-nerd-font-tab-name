@@ -1,0 +1,45 @@
+id = "herdr-nerd-font-tab-name"
+name = "Nerd Font Tab Name"
+version = "0.1.0"
+min_herdr_version = "0.7.0"
+description = "Replaces herdr tab numbers and names with a Nerd Font icon for whatever is running in the tab"
+platforms = ["macos", "linux"]
+
+# Spawns the watcher, which subscribes to tab/pane events and keeps labels in
+# sync. One-shot, as herdr requires: it returns as soon as the watcher is up.
+[[startup]]
+command = ["bin/startup"]
+
+# Safety net. If the watcher ever dies, the next new tab brings it back; when
+# one is already running this is a no-op.
+[[events]]
+on = "tab.created"
+command = ["bin/startup"]
+
+[[actions]]
+id = "refresh"
+title = "Nerd Font tabs: refresh now"
+description = "Apply icons to every tab immediately"
+contexts = ["global", "workspace", "tab"]
+command = ["bin/herdr-nerd-font-tab-name", "once"]
+
+[[actions]]
+id = "restart"
+title = "Nerd Font tabs: restart watcher"
+description = "Restart the background watcher (use after editing the config)"
+contexts = ["global"]
+command = ["bin/herdr-nerd-font-tab-name", "restart"]
+
+[[actions]]
+id = "stop"
+title = "Nerd Font tabs: stop and restore labels"
+description = "Stop the watcher and put the original tab labels back"
+contexts = ["global"]
+command = ["bin/herdr-nerd-font-tab-name", "stop", "--restore"]
+
+[[actions]]
+id = "status"
+title = "Nerd Font tabs: status"
+description = "Show whether the watcher is running"
+contexts = ["global"]
+command = ["bin/herdr-nerd-font-tab-name", "status"]
